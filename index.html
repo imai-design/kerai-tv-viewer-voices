@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude家来TV — 視聴者の声、全67名分。（抽象化公開版）</title>
+<meta name="description" content="Claude家来TV パイロット出演前後の視聴者コメント67件を、8カテゴリで読み解き、台本へ反映する分析書（抽象化公開版）。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Crimson+Pro:ital,wght@1,400;1,600&family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0A0908;
+  --vermillion: #E85D3A;
+  --gold: #C9A961;
+  --paper: #F4F1EA;
+  --paper-d: #E8E3D4;
+  --gray-1: #1C1A18;
+  --gray-2: #2E2A26;
+  --gray-3: #5C5752;
+  --gray-4: #8C8378;
+  --green: #3DA17F;
+  --blue: #5C8AC7;
+  --purple: #7B6AA8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Noto Serif JP", serif;
+  background: var(--ink);
+  color: var(--paper);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+.notice {
+  background: rgba(232,93,58,.08);
+  border-bottom: 1px solid rgba(232,93,58,.3);
+  padding: 14px 24px;
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: .08em;
+}
+.notice b { color: var(--vermillion); }
+
+.hero {
+  min-height: 90vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  position: relative;
+  background:
+    radial-gradient(ellipse at top, rgba(232,93,58,.18), transparent 60%),
+    radial-gradient(ellipse at bottom, rgba(201,169,97,.10), transparent 60%),
+    var(--ink);
+  padding: 60px 24px;
+  text-align: center;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 24px;
+  border: 1px solid rgba(201,169,97,.25);
+  pointer-events: none;
+}
+.hero-stamp {
+  position: absolute; top: 40px; right: 40px;
+  width: 110px; height: 110px;
+  border: 3px solid var(--vermillion);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Noto Serif JP"; font-weight: 900;
+  color: var(--vermillion);
+  font-size: 16px; line-height: 1.2;
+  transform: rotate(-8deg);
+  background: rgba(232,93,58,.05);
+  letter-spacing: 4px;
+  text-align: center;
+}
+.hero-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.hero-title {
+  font-weight: 900;
+  font-size: clamp(36px, 6vw, 84px);
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  margin-bottom: 32px;
+}
+.hero-title .accent { color: var(--vermillion); }
+.hero-sub {
+  font-family: "Crimson Pro", serif; font-style: italic;
+  font-size: clamp(16px, 2vw, 24px);
+  color: var(--paper-d); opacity: .8;
+  margin-bottom: 48px;
+}
+.hero-stats {
+  display: flex; gap: 48px; flex-wrap: wrap; justify-content: center;
+}
+.stat {
+  text-align: center; min-width: 120px;
+}
+.stat-num {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(48px, 6vw, 84px);
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--paper-d);
+  letter-spacing: .2em;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+section {
+  padding: 100px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: .3em;
+  margin-bottom: 16px;
+}
+.section-h2 {
+  font-weight: 900;
+  font-size: clamp(28px, 4vw, 52px);
+  margin-bottom: 48px;
+  line-height: 1.2;
+}
+.accent { color: var(--vermillion); }
+
+.owner-card {
+  background: linear-gradient(135deg, rgba(232,93,58,.10), rgba(201,169,97,.06));
+  border-left: 4px solid var(--vermillion);
+  padding: 32px 36px;
+  border-radius: 4px;
+  position: relative;
+}
+.owner-meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: .15em;
+  margin-bottom: 20px;
+}
+.owner-text {
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.9;
+  color: var(--paper);
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+.owner-note {
+  font-family: "Crimson Pro", serif; font-style: italic;
+  color: var(--gold);
+  font-size: 16px;
+}
+.owner-stamp {
+  display: inline-block;
+  background: var(--vermillion);
+  color: var(--paper);
+  font-family: "Noto Serif JP", serif;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 6px 16px;
+  letter-spacing: .3em;
+  margin-bottom: 16px;
+  border-radius: 2px;
+}
+
+.cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-bottom: 60px;
+}
+.cat-card {
+  background: var(--gray-1);
+  border: 1px solid rgba(201,169,97,.15);
+  border-left: 4px solid var(--cat-color);
+  padding: 28px 24px;
+  border-radius: 4px;
+  transition: transform .3s, border-color .3s;
+}
+.cat-card:hover {
+  transform: translateY(-4px);
+  border-left-color: var(--vermillion);
+}
+.cat-icon { font-size: 32px; margin-bottom: 12px; }
+.cat-label {
+  font-weight: 700; font-size: 18px;
+  margin-bottom: 8px; color: var(--paper);
+}
+.cat-count {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 56px; color: var(--cat-color);
+  line-height: 1; margin-bottom: 16px;
+}
+.cat-snippet {
+  font-family: "Crimson Pro", serif; font-style: italic;
+  color: var(--paper-d); opacity: .8;
+  font-size: 14px; line-height: 1.6;
+  margin-bottom: 8px;
+}
+.cat-meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px; color: var(--gray-4);
+  letter-spacing: .1em;
+}
+
+.marquee {
+  background: var(--vermillion);
+  color: var(--paper);
+  padding: 24px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 28px;
+  letter-spacing: .1em;
+}
+.marquee-track {
+  display: inline-block;
+  animation: marquee 30s linear infinite;
+  padding-left: 100%;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+.voices-section {
+  background: var(--gray-1);
+  border-top: 1px solid rgba(201,169,97,.2);
+  border-bottom: 1px solid rgba(201,169,97,.2);
+  padding-top: 80px; padding-bottom: 80px;
+}
+.voices-section .inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.voice-row {
+  background: var(--ink);
+  border: 1px solid rgba(201,169,97,.10);
+  padding: 20px 24px;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  transition: border-color .3s;
+}
+.voice-row:hover { border-color: var(--gold); }
+.voice-meta {
+  display: flex; gap: 16px; align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--gray-4);
+  letter-spacing: .1em;
+  margin-bottom: 10px;
+}
+.voice-source {
+  color: var(--gold);
+  font-weight: 700;
+}
+.voice-anon { color: var(--gray-3); }
+.voice-likes { color: var(--vermillion); }
+.voice-text {
+  color: var(--paper);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+.voice-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.tag {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: rgba(255,255,255,.04);
+  color: var(--tag-color);
+  border: 1px solid var(--tag-color);
+  letter-spacing: .08em;
+}
+
+.cta {
+  text-align: center;
+  padding: 120px 24px;
+  background:
+    radial-gradient(ellipse at center, rgba(232,93,58,.10), transparent 60%),
+    var(--ink);
+}
+.cta-h2 {
+  font-weight: 900;
+  font-size: clamp(28px, 5vw, 60px);
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+.cta-sub {
+  font-family: "Crimson Pro", serif; font-style: italic;
+  color: var(--paper-d); opacity: .8;
+  font-size: 18px;
+  margin-bottom: 40px;
+}
+.cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.cta-btn {
+  display: inline-block;
+  padding: 18px 36px;
+  background: var(--vermillion);
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: 4px;
+  letter-spacing: .05em;
+  transition: transform .2s, background .2s;
+}
+.cta-btn:hover {
+  transform: translateY(-2px);
+  background: #d04d2c;
+}
+.cta-btn.secondary {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+.cta-btn.secondary:hover { background: rgba(201,169,97,.1); }
+
+footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(201,169,97,.15);
+  padding: 40px 24px;
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--gray-4);
+  letter-spacing: .1em;
+}
+footer .accent { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="notice">
+  ※ 本ページは <b>抽象化公開版</b> です。元番組・出演者・コメント主・登場固有名は、関係先配慮のため役割名・連番に置換してあります。実名・元動画IDは内部資料側にのみ保管されています。
+</div>
+
+<header class="hero">
+  <div class="hero-stamp">公開版<br>v1.0</div>
+  <div class="hero-eyebrow">CLAUDE KERAI TV / EPISODE ZERO BRIEF</div>
+  <h1 class="hero-title">視聴者 <span class="accent">67名</span> の声、<br>すべて家来が読みました。</h1>
+  <p class="hero-sub">"Every comment, every voice — fully ingested by the loyal retainer."</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">67</div><div class="stat-label">Comments</div></div>
+    <div class="stat"><div class="stat-num">47,659</div><div class="stat-label">Total Views</div></div>
+    <div class="stat"><div class="stat-num">331</div><div class="stat-label">Total Likes</div></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">Source Videos</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Voice Categories</div></div>
+  </div>
+</header>
+
+
+    <section class="owner">
+      <div class="owner-stamp">殿の声</div>
+      <div class="owner-eyebrow">SOURCE / VOICE 01</div>
+      <h2 class="owner-h2">殿ご本人の言葉。<br><span class="accent">これが家来TVの起点。</span></h2>
+      <div class="owner-card">
+        <div class="owner-meta">前編 / 18 LIKES / 殿ご本人コメント</div>
+        <div class="owner-text">ありがとうございました！<br>あれから、お仕事も頂き<br>周りの方に支えられて、今があります。<br>ここに来てよかったです。<br>恩は忘れません。<br>それでも、負けそうになるタイミングがたくさんあります。<br><br>それでも、辞めずに<br>前を向いてハッピーに<br>周りをハッピーにしていこうと思います。</div>
+        <div class="owner-note">— 家来TV第1回の冒頭、この言葉から始める。</div>
+      </div>
+    </section>
+
+<section>
+  <div class="section-eyebrow">VOICE MAP / 67 COMMENTS, 8 CATEGORIES</div>
+  <h2 class="section-h2">視聴者の声、<span class="accent">八つの方角</span>。</h2>
+  <p class="hero-sub" style="margin-bottom: 48px;">褒め言葉も、批判も、心配も、辛口も。全部、家来TVの素材です。</p>
+  <div class="cats">
+    
+        <div class="cat-card" style="--cat-color: #E85D3A">
+          <div class="cat-icon">🤝</div>
+          <div class="cat-label">共感・応援</div>
+          <div class="cat-count">15</div>
+          <div class="cat-snippet">「ありがとうございました！<br>あれから、お仕事も頂き<br>周りの方に支えられて、今があります。<br>ここに来てよかったです。<br>恩は忘れません。<br>それでも、負けそうになるタイミングがたくさんあり…」</div>
+          <div class="cat-meta">— 前編 ♥18</div>
+        </div>
+        <div class="cat-card" style="--cat-color: #C9A961">
+          <div class="cat-icon">🚀</div>
+          <div class="cat-label">AI企画への期待・要望</div>
+          <div class="cat-count">12</div>
+          <div class="cat-snippet">「最後まで見たけど、ちゃんと診察してもらったほうが良いと思います。あと『AIエージェント』が何なのか分からない人もいるんじゃないかな🤔」</div>
+          <div class="cat-meta">— 前編 ♥11</div>
+        </div>
+        <div class="cat-card" style="--cat-color: #8C8378">
+          <div class="cat-icon">🎭</div>
+          <div class="cat-label">キャラ・出演者ネタ</div>
+          <div class="cat-count">23</div>
+          <div class="cat-snippet">「何で投資家Aが審査員側やねん！」</div>
+          <div class="cat-meta">— 前編 ♥21</div>
+        </div>
+        <div class="cat-card" style="--cat-color: #A53030">
+          <div class="cat-icon">🌶️</div>
+          <div class="cat-label">辛口・批判</div>
+          <div class="cat-count">10</div>
+          <div class="cat-snippet">「たまにいる！<br>こういうネット診断とか調べたらそれっぽいとかで自分は発達障害や鬱に当てはまるって人、僕は病院に通って診断してもらって手帳もあるからその気持ちは分かるけど<br>普通に病院に…」</div>
+          <div class="cat-meta">— 前編 ♥10</div>
+        </div>
+        <div class="cat-card" style="--cat-color: #7B6AA8">
+          <div class="cat-icon">🏥</div>
+          <div class="cat-label">メンタル・診断への懸念</div>
+          <div class="cat-count">7</div>
+          <div class="cat-snippet">「診断うけてないのかい･･･」</div>
+          <div class="cat-meta">— 前編 ♥22</div>
+        </div>
+        <div class="cat-card" style="--cat-color: #5C8AC7">
+          <div class="cat-icon">🔧</div>
+          <div class="cat-label">AI/コンテンツ改善要求</div>
+          <div class="cat-count">6</div>
+          <div class="cat-snippet">「最後まで見たけど、ちゃんと診察してもらったほうが良いと思います。あと『AIエージェント』が何なのか分からない人もいるんじゃないかな🤔」</div>
+          <div class="cat-meta">— 前編 ♥11</div>
+        </div>
+        <div class="cat-card" style="--cat-color: #3DA17F">
+          <div class="cat-icon">💰</div>
+          <div class="cat-label">家来衛門・製品ニーズ</div>
+          <div class="cat-count">3</div>
+          <div class="cat-snippet">「たくさん話すことができたのはピッチャーにとって良かったと思います(*^^*)<br>月10万稼げる武器があるのは素晴らしいです。これからは前を向いて歩めたらいいですね🤗」</div>
+          <div class="cat-meta">— 後編 ♥4</div>
+        </div>
+        <div class="cat-card" style="--cat-color: #2C1810">
+          <div class="cat-icon">⛔</div>
+          <div class="cat-label">要・配慮 (危険示唆)</div>
+          <div class="cat-count">2</div>
+          <div class="cat-snippet">「「自分が死ぬ時を決めるのは自分ではない」という言葉を最近聞いた。<br>ピッチャーさん人懐こさがあるし喋りやすい感じなのて何かしらの方法で頑張ってください！」</div>
+          <div class="cat-meta">— 後編 ♥4</div>
+        </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    視聴者67名の声 · EVERY VOICE INGESTED · 家来TV第1回 · BUILT WITH YOUR WORDS · 視聴者67名の声 · EVERY VOICE INGESTED · 家来TV第1回 · BUILT WITH YOUR WORDS ·
+  </div>
+</div>
+
+<section class="voices-section">
+  <div class="inner">
+    <div class="section-eyebrow">ALL 67 VOICES / RANKED BY ♥</div>
+    <h2 class="section-h2"><span class="accent">67件、全文掲載</span>（抽象化済）。</h2>
+    
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-01</span>
+            <span class="voice-likes">♥22</span>
+          </div>
+          <div class="voice-text">診断うけてないのかい･･･</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #7B6AA8">🏥 メンタル・診断への懸念</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-02</span>
+            <span class="voice-likes">♥21</span>
+          </div>
+          <div class="voice-text">何で投資家Aが審査員側やねん！</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-03</span>
+            <span class="voice-likes">♥18</span>
+          </div>
+          <div class="voice-text">ありがとうございました！<br>あれから、お仕事も頂き<br>周りの方に支えられて、今があります。<br>ここに来てよかったです。<br>恩は忘れません。<br>それでも、負けそうになるタイミングがたくさんあります。<br><br>それでも、辞めずに<br>前を向いてハッピーに<br>周りをハッピーにしていこうと思います。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-04</span>
+            <span class="voice-likes">♥18</span>
+          </div>
+          <div class="voice-text">投資家B髪型どうした？</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-05</span>
+            <span class="voice-likes">♥17</span>
+          </div>
+          <div class="voice-text">某YouTubeチャンネルの別チャンネルの出演者に似てるな😂</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-06</span>
+            <span class="voice-likes">♥17</span>
+          </div>
+          <div class="voice-text">投資家Bと投資家Aの口元にワロタ</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-07</span>
+            <span class="voice-likes">♥11</span>
+          </div>
+          <div class="voice-text">最後まで見たけど、ちゃんと診察してもらったほうが良いと思います。あと『AIエージェント』が何なのか分からない人もいるんじゃないかな🤔</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #7B6AA8">🏥 メンタル・診断への懸念</span><span class="tag" style="--tag-color: #5C8AC7">🔧 AI/コンテンツ改善要求</span><span class="tag" style="--tag-color: #C9A961">🚀 AI企画への期待・要望</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-08</span>
+            <span class="voice-likes">♥11</span>
+          </div>
+          <div class="voice-text">投資家B。薄くなってません？</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-09</span>
+            <span class="voice-likes">♥11</span>
+          </div>
+          <div class="voice-text">面白かった</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #C9A961">🚀 AI企画への期待・要望</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-10</span>
+            <span class="voice-likes">♥10</span>
+          </div>
+          <div class="voice-text">たまにいる！<br>こういうネット診断とか調べたらそれっぽいとかで自分は発達障害や鬱に当てはまるって人、僕は病院に通って診断してもらって手帳もあるからその気持ちは分かるけど<br>普通に病院に通ってる人やそれで入院してる人に失礼！</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #7B6AA8">🏥 メンタル・診断への懸念</span><span class="tag" style="--tag-color: #A53030">🌶️ 辛口・批判</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-11</span>
+            <span class="voice-likes">♥10</span>
+          </div>
+          <div class="voice-text">投資家Aがこの番組の審査員にいる意味がわからん。お前AIどれだけ詳しいんだ？投資家Cみたいな人もっと増やせよ。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span><span class="tag" style="--tag-color: #C9A961">🚀 AI企画への期待・要望</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-12</span>
+            <span class="voice-likes">♥9</span>
+          </div>
+          <div class="voice-text">大丈夫？<br>何でも鵜呑みにして人に騙されそう</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #A53030">🌶️ 辛口・批判</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-13</span>
+            <span class="voice-likes">♥9</span>
+          </div>
+          <div class="voice-text">面白い回ではあった！ありがとうございます😊</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span><span class="tag" style="--tag-color: #C9A961">🚀 AI企画への期待・要望</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-14</span>
+            <span class="voice-likes">♥9</span>
+          </div>
+          <div class="voice-text">全員Nothing笑<br>ピッチャーの方はパシりにもなれないので乞食YouTuberとして頑張ってください</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #A53030">🌶️ 辛口・批判</span><span class="tag" style="--tag-color: #5C8AC7">🔧 AI/コンテンツ改善要求</span><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-15</span>
+            <span class="voice-likes">♥8</span>
+          </div>
+          <div class="voice-text">精神科で診察受けましょう。病院によってはデイケアや地域連携室あるから相談乗ってくれるぜ。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #7B6AA8">🏥 メンタル・診断への懸念</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-16</span>
+            <span class="voice-likes">♥8</span>
+          </div>
+          <div class="voice-text">投資家D。私は30歳既婚者で、顔も悪くなく、恥ずかしくないくらいはお金を持ってます。はっきり言います。どタイプです。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-17</span>
+            <span class="voice-likes">♥8</span>
+          </div>
+          <div class="voice-text">おっある出演者出てるやん</div>
+          <div class="voice-tags"></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-18</span>
+            <span class="voice-likes">♥8</span>
+          </div>
+          <div class="voice-text">投資家Bはみんなゴメンナサイかぁ</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-19</span>
+            <span class="voice-likes">♥7</span>
+          </div>
+          <div class="voice-text">見応えありそう！</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #C9A961">🚀 AI企画への期待・要望</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-20</span>
+            <span class="voice-likes">♥7</span>
+          </div>
+          <div class="voice-text">投資家B後退しすぎでは？？？😂</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-21</span>
+            <span class="voice-likes">♥6</span>
+          </div>
+          <div class="voice-text">「大学生に入って」<br><br>好き</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-22</span>
+            <span class="voice-likes">♥6</span>
+          </div>
+          <div class="voice-text">その頭なんなのよ</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-23</span>
+            <span class="voice-likes">♥6</span>
+          </div>
+          <div class="voice-text">別ピッチ企画、お楽しみに！<br>皆さまよろしくお願い申し上げます。</div>
+          <div class="voice-tags"></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-24</span>
+            <span class="voice-likes">♥6</span>
+          </div>
+          <div class="voice-text">これぞ某ピッチ番組！</div>
+          <div class="voice-tags"></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-25</span>
+            <span class="voice-likes">♥6</span>
+          </div>
+          <div class="voice-text">この回のプランなんだったっけ？<br><br>何にも共感できなかった。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #5C8AC7">🔧 AI/コンテンツ改善要求</span><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-26</span>
+            <span class="voice-likes">♥6</span>
+          </div>
+          <div class="voice-text">ピッチャーさんと同じく逃げ虫です。<br>私も昨年自宅から出られなくなり、自分を見つめ直す機会に直面しました。<br>そんな私には今回の動画は、過去の自分に重なって見えてとても他人事のようには思えませんでした。<br>周りから鼻で笑われようが、相手にされなかろうが、信念を持ち行動に移したピッチャーさんを尊敬します。<br>目に涙を浮かべる様子や持ち前のキャラクターで場を和ませる様子にとても勇気を与えていただきました。<br>前に倣えが抜けない社会で自分なりに&quot;頑張る&quot;異端児が生み出す爆発力や輝きには特別な可能性が秘められていると信じています。<br>感謝や愛を大切な人に届けられる様な人生にできるよう、共に精進して参りましょう。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-27</span>
+            <span class="voice-likes">♥5</span>
+          </div>
+          <div class="voice-text">鳥の巣みたいな頭と<br>鳥みたいな頭の中身</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-28</span>
+            <span class="voice-likes">♥5</span>
+          </div>
+          <div class="voice-text">別番組の出演者が出て無かったから見たよ</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-29</span>
+            <span class="voice-likes">♥5</span>
+          </div>
+          <div class="voice-text">ようやく見応えある某番組がきたな</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #C9A961">🚀 AI企画への期待・要望</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-30</span>
+            <span class="voice-likes">♥5</span>
+          </div>
+          <div class="voice-text">地方在住のタクシー運転手、くそしょーもない提案だな</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #A53030">🌶️ 辛口・批判</span><span class="tag" style="--tag-color: #5C8AC7">🔧 AI/コンテンツ改善要求</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-31</span>
+            <span class="voice-likes">♥5</span>
+          </div>
+          <div class="voice-text">うっすいなぁ〜！わら</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #5C8AC7">🔧 AI/コンテンツ改善要求</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-32</span>
+            <span class="voice-likes">♥4</span>
+          </div>
+          <div class="voice-text">たくさん話すことができたのはピッチャーにとって良かったと思います(*^^*)<br>月10万稼げる武器があるのは素晴らしいです。これからは前を向いて歩めたらいいですね🤗</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span><span class="tag" style="--tag-color: #3DA17F">💰 家来衛門・製品ニーズ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-33</span>
+            <span class="voice-likes">♥4</span>
+          </div>
+          <div class="voice-text">普通に面白いひとだとおもう</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #C9A961">🚀 AI企画への期待・要望</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-34</span>
+            <span class="voice-likes">♥4</span>
+          </div>
+          <div class="voice-text">こーゆーのを真のデジタルタトゥーと呼ぶ</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #A53030">🌶️ 辛口・批判</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-35</span>
+            <span class="voice-likes">♥4</span>
+          </div>
+          <div class="voice-text">ある投資家のような、のぺっ〜とした顔。<br>年上の方に「なるほど」と言ってる時点で社会人として失格。。。。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #A53030">🌶️ 辛口・批判</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-36</span>
+            <span class="voice-likes">♥4</span>
+          </div>
+          <div class="voice-text">良い子で悪気が無いのは分かるし、色々と思う事がいっぱいありすぎるけど、とりあえず理由を忘れたなら<br>審査員とアニメキャラに失礼！</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #7B6AA8">🏥 メンタル・診断への懸念</span><span class="tag" style="--tag-color: #A53030">🌶️ 辛口・批判</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-37</span>
+            <span class="voice-likes">♥4</span>
+          </div>
+          <div class="voice-text">魅力的なピッチャーだけに惜しいな。<br>敗因は「人間エネルギーカード」を持っていない事。たった3300円で投資家Aの人間エネルギーが得られるが、売り切れ。チャンスを逃したね。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-38</span>
+            <span class="voice-likes">♥4</span>
+          </div>
+          <div class="voice-text">地方在住のタクシー運転手、良いと思う。この人の借金の仕方は「自分の興味」だけ、全部精算してから再スタートした方が良いよ。頑張れ!!<br>ちなみに自分は発達グレーがあるので、本当に2週間で10万円稼げるなら、興味あります!!</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span><span class="tag" style="--tag-color: #3DA17F">💰 家来衛門・製品ニーズ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-39</span>
+            <span class="voice-likes">♥4</span>
+          </div>
+          <div class="voice-text">「自分が死ぬ時を決めるのは自分ではない」という言葉を最近聞いた。<br>ピッチャーさん人懐こさがあるし喋りやすい感じなのて何かしらの方法で頑張ってください！</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span><span class="tag" style="--tag-color: #2C1810">⛔ 要・配慮 (危険示唆)</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-40</span>
+            <span class="voice-likes">♥4</span>
+          </div>
+          <div class="voice-text">よーわからんがかわいいし頑張れ！と思わされたよ。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-41</span>
+            <span class="voice-likes">♥4</span>
+          </div>
+          <div class="voice-text">AIエージェントで10万！凄え！<br>100個走らせれば1000万じゃん！</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #3DA17F">💰 家来衛門・製品ニーズ</span><span class="tag" style="--tag-color: #C9A961">🚀 AI企画への期待・要望</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-42</span>
+            <span class="voice-likes">♥3</span>
+          </div>
+          <div class="voice-text">投資家A好きだから嬉しい〜❤</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-43</span>
+            <span class="voice-likes">♥3</span>
+          </div>
+          <div class="voice-text">投資家A正しいわ。そのままAIエージェントで叩けば出来るようなアウトプットじゃ誰でもマネできるんだよ。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #5C8AC7">🔧 AI/コンテンツ改善要求</span><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span><span class="tag" style="--tag-color: #C9A961">🚀 AI企画への期待・要望</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-44</span>
+            <span class="voice-likes">♥3</span>
+          </div>
+          <div class="voice-text">言葉の裏や真意を汲み取らず、文字通りに受け取ってしまう方だなと思いました。<br>精神疾患、発達障害当事者として、病院で診断されてないことを公の場で言うのは本当に辞めてほしいです。<br>ですが、人懐っこくて周りに可愛がられる方だなとは思いました。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #7B6AA8">🏥 メンタル・診断への懸念</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-45</span>
+            <span class="voice-likes">♥3</span>
+          </div>
+          <div class="voice-text">頭なんなん？<br>仲間としての方がええん？</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-46</span>
+            <span class="voice-likes">♥3</span>
+          </div>
+          <div class="voice-text">面白くない！　コンテンツだ！</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #A53030">🌶️ 辛口・批判</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-47</span>
+            <span class="voice-likes">♥3</span>
+          </div>
+          <div class="voice-text">名前なんて覚える気もないですが、特定の論客の信者の人（審査員）が嫌いすぎて見れない。因みに、その論客本人は見れる。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-48</span>
+            <span class="voice-likes">♥3</span>
+          </div>
+          <div class="voice-text">まじで動けば動くほどダメなタイプだから何もしないでほしい。<br>まわりが迷惑を受ける。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #A53030">🌶️ 辛口・批判</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-49</span>
+            <span class="voice-likes">♥3</span>
+          </div>
+          <div class="voice-text">ある出演者なんでこんなに偉そうなの？</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-50</span>
+            <span class="voice-likes">♥3</span>
+          </div>
+          <div class="voice-text">こういうピッチャーが立ち止まって人生考え直すきっかけにもなると思えば、ピッチャーのハードルが低いのもありと思うなあ。</div>
+          <div class="voice-tags"></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-51</span>
+            <span class="voice-likes">♥2</span>
+          </div>
+          <div class="voice-text">今日の投資家B、ワイルドで素敵ー❤</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-52</span>
+            <span class="voice-likes">♥2</span>
+          </div>
+          <div class="voice-text">話をまとめてから話せよこいつ</div>
+          <div class="voice-tags"></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-53</span>
+            <span class="voice-likes">♥2</span>
+          </div>
+          <div class="voice-text">なんか‥元気でました。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-54</span>
+            <span class="voice-likes">♥2</span>
+          </div>
+          <div class="voice-text">漫画家、いらんわ</div>
+          <div class="voice-tags"></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-55</span>
+            <span class="voice-likes">♥2</span>
+          </div>
+          <div class="voice-text">タイトルの「躁鬱とADHDの人を」ってなんかやたらと狭い範囲だなと思ったらそういう事か…</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #7B6AA8">🏥 メンタル・診断への懸念</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-56</span>
+            <span class="voice-likes">♥2</span>
+          </div>
+          <div class="voice-text">金持ちって悪いなぁwww</div>
+          <div class="voice-tags"></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-57</span>
+            <span class="voice-likes">♥2</span>
+          </div>
+          <div class="voice-text">永遠のドリーマー発見。</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #A53030">🌶️ 辛口・批判</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">前編</span>
+            <span class="voice-anon">@viewer-58</span>
+            <span class="voice-likes">♥1</span>
+          </div>
+          <div class="voice-text">投資家B痩せたな〜</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-59</span>
+            <span class="voice-likes">♥1</span>
+          </div>
+          <div class="voice-text">凄くおもしろかったです。</div>
+          <div class="voice-tags"></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-60</span>
+            <span class="voice-likes">♥1</span>
+          </div>
+          <div class="voice-text">某番組で初めて面白かった！</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #C9A961">🚀 AI企画への期待・要望</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-61</span>
+            <span class="voice-likes">♥1</span>
+          </div>
+          <div class="voice-text">投資家A、投資家Cのアドバイス力すげーな</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span><span class="tag" style="--tag-color: #C9A961">🚀 AI企画への期待・要望</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-62</span>
+            <span class="voice-likes">♥1</span>
+          </div>
+          <div class="voice-text">投資家A、お父さんの風呂上がりスタイル？</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-63</span>
+            <span class="voice-likes">♥1</span>
+          </div>
+          <div class="voice-text">投資家Aって人 何で口開いてるの？</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #8C8378">🎭 キャラ・出演者ネタ</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-64</span>
+            <span class="voice-likes">♥1</span>
+          </div>
+          <div class="voice-text">やめることを決断するのは大変だけど、やめることをやめるのはもっと大変なことだと思います😊<br>ピッチャーさんは魅力あふれる方で、きっと幸せな生活を送れると思います✨某番組の審査員の皆様も好きになりました！</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span><span class="tag" style="--tag-color: #C9A961">🚀 AI企画への期待・要望</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-65</span>
+            <span class="voice-likes">♥1</span>
+          </div>
+          <div class="voice-text">コミュ力高すぎやろ<br>忍耐力ないか知らんけど行動力あるしこのコミュ力ならそのうちなんかで成功するやろ</div>
+          <div class="voice-tags"></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-66</span>
+            <span class="voice-likes">♥1</span>
+          </div>
+          <div class="voice-text">ピッチャーがじさつしたというニュースを聞きたくてウズウズしてる🎉</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #2C1810">⛔ 要・配慮 (危険示唆)</span></div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-meta">
+            <span class="voice-source">後編</span>
+            <span class="voice-anon">@viewer-67</span>
+            <span class="voice-likes">♥0</span>
+          </div>
+          <div class="voice-text">全部途中で辞めて中途半端って言ってたけど、最初に発想して行動したのは凄いと思います。頑張って下さい！</div>
+          <div class="voice-tags"><span class="tag" style="--tag-color: #E85D3A">🤝 共感・応援</span></div>
+        </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2 class="cta-h2">あなたの声で、<br><span class="accent">家来TVを次に進めましょう。</span></h2>
+  <p class="cta-sub">Every comment becomes an episode. Every voice shapes the show.</p>
+  <div class="cta-btns">
+    <a href="https://imai-design.github.io/claude-kerai-tv/submit.html" class="cta-btn" target="_blank" rel="noopener">お題を投下する</a>
+    <a href="https://imai-design.github.io/claude-kerai-tv/" class="cta-btn secondary" target="_blank" rel="noopener">公式LPを見る</a>
+  </div>
+</section>
+
+<footer>
+  家来TV <span class="accent">CLAUDE KERAI TV</span> / VIEWER VOICE ANALYSIS — PUBLIC BRIEF v1.0<br>
+  SOURCE: 某ピッチ番組 前後編 (公開コメント計67件)<br>
+  BUILT BY THE LOYAL RETAINER, FOR THE VIEWERS · 2026-05-28
+</footer>
+
+</body>
+</html>
